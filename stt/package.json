@@ -1,0 +1,13 @@
+{
+  "name": "local-voice-stack-stt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Two-pass local speech-to-text proxy (Nemotron live, Parakeet final) with a name fixer",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}

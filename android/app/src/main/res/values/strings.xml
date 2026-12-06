@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Howl</string>
+    <string name="accessibility_description">Howl types your dictation into the focused text field and listens for the DJI Mic receiver button. It does not read or store screen content.</string>
+</resources>

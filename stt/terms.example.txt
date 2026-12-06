@@ -1,0 +1,40 @@
+# Example vocabulary for the name fixer. Copy to terms.txt and replace with your own words.
+# One term per line, spelled exactly how it should appear.
+#
+#   Term                          fuzzy matching on (sound-alike + spelling)
+#   !Term                         no fuzzy guessing; only exact aliases and spacing/case/digit variants
+#   @Term                         command target: a garbled "Ask Term ..." at the start is repaired
+#   Term <- heard one, heard two  known mishearings, comma separated
+#   Term <- [cloud] app           context alias: only the [bracketed] word is replaced
+#
+# Lines starting with "#" are ignored. The server reloads this file within 2 s of a save.
+# The live learner appends lines under "# learned" after it sees the same mishearing 3 times.
+
+# AI tools
+@Claude <- [cloud] app, [cloud] code, open [cloud]
+Claude Code
+@ChatGPT
+@Gemini
+@Codex <- codecs
+Ollama
+OpenClaw
+Parakeet
+Nemotron
+
+# Infra
+Tailscale
+Kubernetes
+PostgreSQL <- postgres q l
+TP-Link
+
+# Devices
+Pixel 9 Pro
+!MacBook Air
+
+# People and places (made up; use your own)
+Anneliese
+Okonkwo
+Marisol
+Riverside Commons
+
+# learned

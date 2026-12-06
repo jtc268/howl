@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Howl: local dictation and a voice assistant for your Mac and Android phone</title>
+<meta name="description" content="A local speech server for Apple Silicon Macs, with an Android app for dictation and a voice assistant. Two-pass recognition, name correction that updates itself, and a reply voice that learns your pronunciations.">
+<meta property="og:title" content="Howl">
+<meta property="og:description" content="Local two-pass speech-to-text, self-updating name correction, and a reply voice that learns how you say things. MIT licensed.">
+<meta property="og:image" content="hero.jpg">
+<style>
+  :root{--paper:#F4EFE6;--card:#FBF8F2;--ink:#1F1D1A;--muted:#5E574E;--clay:#B0532F;--line:#D9D0C2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  header{padding:22px 0;display:flex;justify-content:space-between;align-items:center}
+  header a{color:var(--ink);text-decoration:none}
+  .brand{font:600 22px Georgia,"Times New Roman",serif}
+  .gh{border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;font-size:15px}
+  .hero{width:100%;border-radius:18px;display:block}
+  h1{font:400 46px/1.15 Georgia,"Times New Roman",serif;margin:34px 0 12px;letter-spacing:-.5px}
+  h2{font:400 30px/1.2 Georgia,"Times New Roman",serif;margin:56px 0 14px}
+  .lede{font-size:20px;color:var(--muted);margin:0 0 26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .card h3{font:600 19px Georgia,"Times New Roman",serif;margin:0 0 6px}
+  .card p{margin:0;color:var(--muted);font-size:16px}
+  .num{color:var(--clay);font-weight:600}
+  pre{background:#1F1D1A;color:#F4EFE6;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+  table{border-collapse:collapse;width:100%;font-size:16px;background:var(--card);border-radius:12px;overflow:hidden}
+  td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-weight:600}
+  .diagram{width:100%;background:var(--card);border-radius:14px;margin-top:8px}
+  .btn{display:inline-block;background:var(--clay);color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-weight:600;margin-right:10px}
+  .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  footer{margin:70px 0 40px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:18px}
+  a{color:var(--clay)}
+  @media (max-width:600px){h1{font-size:34px}.lede{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">Howl</a>
+    <a class="gh" href="https://github.com/jtc268/howl">GitHub</a>
+  </header>
+
+  <img class="hero" src="hero.jpg" alt="A grey wolf howls at a pale sun over green hills">
+
+  <h1>Speech-to-text and a voice assistant that run on your own Mac.</h1>
+  <p class="lede">A local speech server for Apple Silicon Macs, with an Android app for dictation and spoken answers. English only. No account, no cloud speech API. MIT licensed.</p>
+  <p><a class="btn" href="https://github.com/jtc268/howl#quick-start">Quick start</a><a class="btn alt" href="https://github.com/jtc268/howl">Read the README</a></p>
+
+  <div class="grid">
+    <div class="card"><h3>Two-pass recognition</h3><p>Nemotron streams words while you talk. Parakeet v3 rewrites the turn when you stop. Word errors on 48 name-heavy test sentences: <span class="num">12.8 % to 4.7 %</span>.</p></div>
+    <div class="card"><h3>Names it learns</h3><p>A name list, say-then-spell, repeated mishearings, and an optional twice-daily review by two models. Name recall on 557 real dictations: <span class="num">82 % to 92 %</span>.</p></div>
+    <div class="card"><h3>Pronunciations it learns</h3><p>The reply voice learns how you say "5090". A respelling is kept only if the voice, heard back by Parakeet, gets it right.</p></div>
+    <div class="card"><h3>Android app</h3><p>Side-key dictation, a DJI Mic Mini button, and a Jarvis hour per button that sends your speech to a chat model and speaks the answer.</p></div>
+  </div>
+
+  <h2>How it fits together</h2>
+  <img class="diagram" src="architecture.svg" alt="The Android app streams audio to the two-pass proxy on the Mac and gets live words, then the final text, which it types into the focused field. In a Jarvis hour the app sends the text to a chat model and plays the answer from the reply voice. Two learners update the name list and the pronunciation list.">
+
+  <h2>What do I need to run it?</h2>
+  <table>
+    <tr><th></th><th>Needs</th><th>Measured</th></tr>
+    <tr><td>Mac</td><td>Apple Silicon, macOS</td><td>tested on an M4 MacBook Air, 32 GB</td></tr>
+    <tr><td>Memory</td><td>8 GB should work (untested)</td><td>about 2.6 GB at peak for the whole stack</td></tr>
+    <tr><td>Disk</td><td>2 GB, plus about 0.35 GB of Homebrew tools</td><td>1.6 GB</td></tr>
+    <tr><td>Phone</td><td>Android 10 or newer (optional)</td><td>installed and streamed on Android 17</td></tr>
+  </table>
+
+  <h2>Quick start</h2>
+<pre>brew install node python ffmpeg ollama
+brew services start ollama
+git clone https://github.com/jtc268/howl &amp;&amp; cd howl
+scripts/setup.sh
+scripts/start.sh</pre>
+  <p>Then follow the <a href="https://github.com/jtc268/howl#quick-start">quick start</a> to try live dictation, a whole file, and the reply voice. Measurements, caveats and the API are in the <a href="https://github.com/jtc268/howl#measured-results">README</a>.</p>
+
+  <footer>Howl is MIT licensed. Models are downloaded from NVIDIA and Gradium at setup and keep their own licenses. Hero image generated locally.</footer>
+</div>
+</body>
+</html>

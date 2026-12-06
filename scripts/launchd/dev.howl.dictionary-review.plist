@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Twice-daily dictionary and pronunciation review.
+     1. Replace /PATH/TO/howl and /Users/YOU. The input is ~/.config/howl/transcripts.jsonl, which the STT proxy
+        writes when you start it with TRANSCRIPTS_FILE set (or any file with one {"text": ..., "ts": unix_seconds} per line).
+     2. cp scripts/launchd/dev.howl.dictionary-review.plist ~/Library/LaunchAgents/
+     3. launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.howl.dictionary-review.plist
+     The pronunciation step needs scripts/start.sh running; if it is not, that step logs an error and changes nothing. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>dev.howl.dictionary-review</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/PATH/TO/howl/dictionary/review.py</string>
+    <string>run</string>
+    <string>--input</string>
+    <string>/Users/YOU/.config/howl/transcripts.jsonl</string>
+    <string>--pronounce</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/tmp/howl-review.log</string>
+  <key>StandardErrorPath</key><string>/tmp/howl-review.log</string>
+</dict>
+</plist>

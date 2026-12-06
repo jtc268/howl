@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The speech server usually runs on a Mac on your own network over plain HTTP.
+     Use a private network (home Wi-Fi or a VPN) and set an API key on the server. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,10 @@
+{
+ "_doc": "Hand-named pronunciation candidates. 'target' is how you say it (as your own dictation transcribes it); 'candidates' are respellings for the voice. pronounce_learn.py keeps a candidate only if Phonon -> Parakeet round-trips it to the target better than the raw token. Replace these examples with your own.",
+ "entries": [
+  {"token": "5090", "target": "fifty ninety", "candidates": ["fifty ninety", "fifty, ninety", "fifty-ninety"], "why": "example: GPU model numbers are usually said in pairs"},
+  {"token": "GB300", "target": "g b three hundred", "candidates": ["G B three hundred", "G-B three hundred", "GB three hundred"], "why": "example"},
+  {"token": "DGX", "target": "dgx", "candidates": ["D G X", "D-G-X"], "why": "example"},
+  {"token": "Codex", "target": "codex", "candidates": ["Kodex", "Code-ex", "Co-dex"], "why": "example: the voice tends to say 'codecs'"},
+  {"token": "Howl", "target": "howl", "candidates": ["Hhowl", "Howwl", "Hauwl", "Haul"], "why": "example: the voice tends to say 'Howell'"}
+ ]
+}

@@ -1,0 +1,18 @@
+node_modules/
+.runtime/
+.venv/
+logs/
+__pycache__/
+stt/terms.txt
+stt/common_en.txt
+stt/vocab-learn.json
+*.wav
+*.mp3
+.DS_Store
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.keystore

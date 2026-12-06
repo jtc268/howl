@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="t d">
+  <title id="t">How Howl works</title>
+  <desc id="d">The Android app streams audio to the two-pass proxy on the Mac and gets live words and then the final text back, which it types into the focused field. The proxy runs Nemotron for live words and Parakeet v3 for the final, and fixes names. In a Jarvis hour the app sends the text to a chat model and plays the answer from the reply voice. Two learners update the name list and the pronunciation list.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1F1D1A"/>
+    </marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B0532F"/>
+    </marker>
+    <style>
+      .bg{fill:#F4EFE6}
+      .box{fill:#FBF8F2;stroke:#1F1D1A;stroke-width:1.5}
+      .port{fill:#F3DCCF;stroke:#B0532F;stroke-width:1.8}
+      .learn{fill:#FBF8F2;stroke:#B0532F;stroke-width:1.5;stroke-dasharray:6 4}
+      .zone{fill:none;stroke:#A79C8C;stroke-width:1.3;stroke-dasharray:6 6}
+      .h{font:600 19px Georgia,'Times New Roman',serif;fill:#1F1D1A}
+      .s{font:15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#4E4840}
+      .z{font:700 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#6B645B;letter-spacing:1.6px}
+      .ln{stroke:#1F1D1A;stroke-width:1.6;fill:none}
+      .lc{stroke:#B0532F;stroke-width:1.7;fill:none;stroke-dasharray:7 5}
+      .lab{font:14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#4E4840}
+      .labc{font:14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#B0532F}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="620" rx="18"/>
+
+  <rect class="zone" x="18" y="24" width="248" height="578" rx="14"/>
+  <text class="z" x="36" y="50">ANDROID PHONE</text>
+  <rect class="zone" x="286" y="24" width="696" height="578" rx="14"/>
+  <text class="z" x="304" y="50">YOUR MAC</text>
+
+  <!-- phone -->
+  <rect class="box" x="36" y="70" width="190" height="112" rx="12"/>
+  <text class="h" x="52" y="100">Howl app</text>
+  <text class="s" x="52" y="126">side key or</text>
+  <text class="s" x="52" y="148">DJI mic button</text>
+  <text class="s" x="52" y="170">starts and stops</text>
+
+  <rect class="box" x="36" y="246" width="160" height="76" rx="12"/>
+  <text class="h" x="52" y="276">Text field</text>
+  <text class="s" x="52" y="302">typed at the cursor</text>
+
+  <!-- services the phone calls -->
+  <rect class="port" x="306" y="70" width="270" height="112" rx="12"/>
+  <text class="h" x="324" y="100">Two-pass proxy</text>
+  <text class="s" x="324" y="126">port 18770</text>
+  <text class="s" x="324" y="148">picks the final text,</text>
+  <text class="s" x="324" y="170">then fixes names</text>
+
+  <rect class="port" x="306" y="372" width="270" height="94" rx="12"/>
+  <text class="h" x="324" y="402">Reply voice</text>
+  <text class="s" x="324" y="428">port 18780: your pronunciations,</text>
+  <text class="s" x="324" y="450">then Phonon "Everly"</text>
+
+  <rect class="box" x="306" y="502" width="270" height="80" rx="12"/>
+  <text class="h" x="324" y="532">Jarvis chat model</text>
+  <text class="s" x="324" y="558">any OpenAI-style endpoint</text>
+
+  <!-- models and learners -->
+  <rect class="box" x="650" y="64" width="312" height="58" rx="12"/>
+  <text class="h" x="668" y="90">Nemotron 0.6B</text>
+  <text class="s" x="668" y="112">live words while you talk</text>
+
+  <rect class="box" x="650" y="134" width="312" height="58" rx="12"/>
+  <text class="h" x="668" y="160">Parakeet TDT v3</text>
+  <text class="s" x="668" y="182">the whole turn again, on stop</text>
+
+  <rect class="learn" x="650" y="226" width="312" height="112" rx="12"/>
+  <text class="h" x="668" y="256">Name learning</text>
+  <text class="s" x="668" y="282">say-then-spell, repeated</text>
+  <text class="s" x="668" y="304">mishearings, and a twice-daily</text>
+  <text class="s" x="668" y="326">review by two models</text>
+
+  <rect class="learn" x="650" y="372" width="312" height="94" rx="12"/>
+  <text class="h" x="668" y="402">Pronunciation learning</text>
+  <text class="s" x="668" y="428">kept only if the voice, heard</text>
+  <text class="s" x="668" y="450">back by Parakeet, gets it right</text>
+
+  <!-- dictation -->
+  <path class="ln" d="M226,104 L304,104" marker-end="url(#a)"/>
+  <text class="lab" x="240" y="96">audio</text>
+  <path class="ln" d="M304,150 L228,150" marker-end="url(#a)"/>
+  <text class="lab" x="236" y="200">live words,</text>
+  <text class="lab" x="236" y="218">then final</text>
+  <path class="ln" d="M118,182 L118,244" marker-end="url(#a)"/>
+  <path class="ln" d="M576,93 L648,93" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="ln" d="M576,163 L648,163" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- jarvis hour -->
+  <rect class="box" x="36" y="390" width="160" height="58" rx="12"/>
+  <text class="h" x="52" y="425">Speaker</text>
+  <path class="ln" d="M216,182 L216,542 L304,542" marker-end="url(#a)"/>
+  <path class="ln" d="M304,419 L198,419" marker-end="url(#a)"/>
+  <text class="lab" x="40" y="500">Jarvis hour: the app</text>
+  <text class="lab" x="40" y="518">sends the text to the</text>
+  <text class="lab" x="40" y="536">chat model, then plays</text>
+  <text class="lab" x="40" y="554">the answer in the</text>
+  <text class="lab" x="40" y="572">reply voice</text>
+
+  <!-- learning -->
+  <path class="lc" d="M650,282 L540,282 L540,184" marker-end="url(#c)"/>
+  <text class="labc" x="430" y="300">learned names</text>
+  <path class="lc" d="M650,419 L578,419" marker-end="url(#c)"/>
+</svg>
